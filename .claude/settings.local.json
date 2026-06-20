@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(curl -s -w \"\\\\nHTTP_STATUS:%{http_code}\\\\n\" \"https://financialmodelingprep.com/api/v3/quote/AAPL?apikey=demo\")",
+      "Bash(curl -s -w '\\\\nHTTP:%{http_code}\\\\n' https://financialmodelingprep.com/api/v3/quote/AAPL?apikey=ScPD4mAXuPGXKvo8wQFmrT6UyWIERgBC)",
+      "Bash(curl -s https://financialmodelingprep.com/stable/most-actives?apikey=ScPD4mAXuPGXKvo8wQFmrT6UyWIERgBC)",
+      "Bash(curl -s 'https://financialmodelingprep.com/stable/ratios-ttm?symbol=AAPL&apikey=ScPD4mAXuPGXKvo8wQFmrT6UyWIERgBC')",
+      "Bash(node --check app.js)"
+    ]
+  }
+}

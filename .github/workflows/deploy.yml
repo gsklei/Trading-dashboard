@@ -1,0 +1,76 @@
+# Deploys the dashboard to GitHub Pages and injects the FMP API key from a
+# repository secret at build time. The key never lives in the repo or git history.
+#
+# ONE-TIME SETUP (see README §5, option 3):
+#   1. Repo → Settings → Secrets and variables → Actions → New repository secret
+#        Name:  FMP_API_KEY
+#        Value: <your Financial Modeling Prep key>
+#   2. Repo → Settings → Pages → Build and deployment → Source: "GitHub Actions"
+#   3. Push to main (or click "Run workflow") and the site deploys automatically.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Generate config.js from the secret. The key is read from env (GitHub masks
+      # registered secrets in logs) and never printed.
+      - name: Inject API key
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+        run: |
+          if [ -z "$FMP_API_KEY" ]; then
+            echo "::error::Repository secret FMP_API_KEY is not set. Add it under Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          cat > config.js <<EOF
+          // AUTO-GENERATED at deploy time from the FMP_API_KEY repository secret.
+          // To change deployed settings, edit the values in .github/workflows/deploy.yml.
+          window.APP_CONFIG = {
+            FMP_API_KEY: "${FMP_API_KEY}",
+            REFRESH_SECONDS: 300,
+            QUOTE_CACHE_SECONDS: 270,
+            SCREENER_CACHE_SECONDS: 1800,
+            UNIVERSE_LIMIT: 100,
+            FUND_CAP: 15,
+            ENABLE_FUNDAMENTALS: true,
+            ENABLE_INSTITUTIONAL: false,
+            MARKET_CAP_LARGE: 10000000000,
+            MOOD: { spyUp: 0.2, vixLow: 18, spyDown: -0.5, vixHigh: 26 },
+          };
+          EOF
+          echo "config.js generated ($(wc -c < config.js) bytes)."
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

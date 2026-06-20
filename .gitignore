@@ -1,0 +1,9 @@
+# API key — never commit this
+config.js
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

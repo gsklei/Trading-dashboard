@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRADING TERMINAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===================== HEADER / COMMAND BAR ===================== -->
+  <header class="bar">
+    <div class="bar-left">
+      <span class="brand">// TRADING&nbsp;TERMINAL</span>
+      <span class="clock" id="clock">--:--:--</span>
+    </div>
+    <div class="bar-right">
+      <span class="stat">CALLS&nbsp;TODAY <b id="callCount">0</b></span>
+      <span class="stat">UPDATED <b id="lastUpdated">—</b></span>
+      <span class="stat">NEXT <b id="countdown">—</b></span>
+      <button class="btn" id="refreshBtn" title="Refresh now">REFRESH</button>
+      <button class="btn" id="keyBtn" title="Set / change API key">API&nbsp;KEY</button>
+    </div>
+  </header>
+
+  <!-- ===================== MARKET MOOD ===================== -->
+  <section class="mood" id="mood">
+    <div class="mood-light" id="moodLight"></div>
+    <div class="mood-text">
+      <span class="mood-label">MARKET MOOD</span>
+      <span class="mood-state" id="moodState">INITIALIZING…</span>
+    </div>
+    <div class="mood-metrics">
+      <div class="metric"><span class="k">SPY</span><span class="v" id="spyVal">—</span></div>
+      <div class="metric"><span class="k">SPY&nbsp;CHG</span><span class="v" id="spyChg">—</span></div>
+      <div class="metric"><span class="k">VIX</span><span class="v" id="vixVal">—</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== SCREENER TOGGLES ===================== -->
+  <nav class="filters" id="filters"><!-- chips injected by JS --></nav>
+
+  <!-- ===================== BANNER (errors / notices) ===================== -->
+  <div class="banner hidden" id="banner"></div>
+
+  <!-- ===================== RESULTS TABLE ===================== -->
+  <main class="grid">
+    <table id="table">
+      <thead>
+        <tr id="headerRow"><!-- header cells injected by JS --></tr>
+      </thead>
+      <tbody id="tbody">
+        <tr><td class="empty" colspan="7">AWAITING DATA…</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <!-- ===================== FOOTNOTES ===================== -->
+  <footer class="notes">
+    <span class="note-title">DATA NOTES //</span>
+    <span>RVOL = INTRADAY VOL ÷ AVG VOL (RISES THROUGH THE SESSION)</span>
+    <span>· PRE-MARKET VOLUME UNAVAILABLE ON FMP FREE TIER (SKIPPED)</span>
+    <span>· FUNDAMENTALS CACHED DAILY</span>
+    <span>· LT DEBT/EQUITY APPROXIMATED BY TTM DEBT/EQUITY</span>
+    <span id="instNote"></span>
+  </footer>
+
+  <!-- config.js is loaded first (gitignored). If absent on a public deploy,
+       the app falls back to a browser-stored key entered via the API KEY button. -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
